@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9eb">
+<title>Games Hub | Tiny Terra v1.0.0</title>
+<meta name="description" content="Play Tiny Terra, a free pixel-art god simulator. Shape populations across 239 countries and territories with good deeds and mischief. Play online or download for offline play.">
+<style>
+@font-face{font-family:Pixel;src:url("jersey-10.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Round;src:url("nunito.woff2") format("woff2");font-weight:600 1000;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#202d45;--cream:#fff9eb;--gold:#ffcf4d}
+body{margin:0;background:radial-gradient(#e7ddc6 1px,transparent 1px) 0 0/18px 18px,var(--cream);color:var(--ink);font:700 16px/1.5 Round,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:4px solid #6444dc;outline-offset:6px}
+svg{display:block;flex:none}
+.wrap{width:min(1160px,90%);margin:auto}
+header,header a,.brand,.actions,.action,.tag,article{display:flex;align-items:center}
+header{padding:clamp(23px,4.2vh,48px) 0;justify-content:space-between}
+.brand{gap:13px;font:42px/.9 Pixel,monospace;letter-spacing:-.5px}
+.brand svg{width:50px}
+header a{gap:8px;font-size:15px;font-weight:900}
+header a:hover{text-decoration:underline;text-underline-offset:4px}
+.game{position:relative;isolation:isolate;overflow:hidden;border:4px solid var(--ink);border-radius:24px;background:linear-gradient(#81d5fd,#bdeffc 64%,#fff4c1);box-shadow:0 7px 0 var(--ink),0 13px 0 #e7d8b7}
+.copy{position:relative;width:53%;padding:clamp(54px,6vw,85px) 0 clamp(87px,10vw,136px) 6%}
+.tag{gap:13px;text-transform:uppercase;letter-spacing:1.8px;font-size:13px;font-weight:1000}
+.tag span{background:var(--ink);color:white;letter-spacing:.5px;padding:3px 11px;border-radius:6px;text-transform:none;font:21px/1 Pixel,monospace}
+h1{font:400 clamp(85px,10.5vw,142px)/.9 Pixel,monospace;text-shadow:0 5px var(--cream);margin:17px 0 14px;letter-spacing:-.025em}
+p{margin:0}
+.copy p{max-width:435px;font-size:clamp(17px,1.55vw,21px);line-height:1.5;font-weight:800;text-wrap:pretty}
+.actions{gap:14px;margin-top:32px}
+.action{gap:10px;justify-content:center;font:28px/1 Pixel,monospace;padding:0 23px 3px;height:57px;background:var(--cream);border:3px solid var(--ink);border-radius:11px;box-shadow:inset 0 -5px #e4d3af,0 4px var(--ink);transition:transform .12s}
+.play{background:var(--gold);box-shadow:inset 0 -5px #ee9c32,0 4px var(--ink)}
+.action:hover{transform:translateY(-3px);filter:brightness(1.045)}
+.action:active{transform:translateY(3px)}
+.art,.hills{position:absolute;pointer-events:none;z-index:-1;shape-rendering:crispEdges}
+.art{width:53%;right:0;top:50%;transform:translateY(-53%)}
+.hills{width:100%;height:27%;left:0;bottom:0}
+.facts{display:grid;grid-template-columns:1fr 1fr 1fr;margin:clamp(47px,7.5vh,82px) 0 42px;gap:3%}
+article{gap:16px;align-items:flex-start;justify-content:center}
+article svg{width:51px;margin-top:4px;shape-rendering:crispEdges}
+h2{margin:0 0 4px;font:400 29px/1 Pixel,monospace}
+article p{font-size:15px;color:#48566c;max-width:245px}
+@media(max-width:960px){
+  .wrap{width:93%}.copy{padding-left:4.5%;width:52%}.action{padding-inline:16px}.art{width:51%}
+  .actions{gap:10px}.facts{gap:15px}article{gap:10px}article svg{width:38px}h2{font-size:26px}
+}
+@media(max-width:740px){
+  .wrap{width:min(92%,570px)}header{padding:21px 1px}.brand{gap:8px;font-size:33px}.brand svg{width:39px}
+  .game{border-radius:18px;border-width:3px}.copy{width:100%;padding:32px 5% 0;text-align:center}
+  .tag,.actions{justify-content:center}.tag{font-size:11px}.tag span{font-size:18px}
+  h1{margin:12px 0;font-size:clamp(68px,19vw,103px)}.copy p{margin:auto;font-size:16px}
+  .actions{margin:22px auto 0}.action{font-size:23px;height:48px;padding-inline:13px;gap:6px}.action svg{width:17px}
+  .art{position:relative;transform:none;width:100%;margin:-1% auto 0}.hills{height:16%;width:150%}
+  .facts{grid-template-columns:1fr;margin:42px 4% 30px;gap:23px}article{justify-content:flex-start;gap:16px}article p{max-width:none}article svg{width:43px}
+}
+@media(max-width:370px){.action{padding-inline:9px;font-size:21px}.actions{gap:7px}.brand{font-size:29px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 28 20" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#202d45" d="M5 1h7v2h4V1h7v2h2v3h1v4h1v7h-2v2h-5v-2h-2v-2h-8v2H8v2H3v-2H1v-7h1V6h1V3h2z"/>
+      <path fill="#9a85fa" d="M5 4h6v1h6V4h6v3h1v4h1v5h-4v-2h-2v-1H9v1H7v2H3v-5h1V7h1z"/>
+      <path fill="#d9cfff" d="M5 4h6v2H5zm12 0h6v2h-6zM4 7h1v4H4z"/>
+      <path fill="#644fbd" d="M3 14h4v2H3zm18 0h4v2h-4zM9 11h10v2H9z"/>
+      <path fill="#202d45" d="M7 6h2v2h2v2H9v2H7v-2H5V8h2z"/>
+      <path fill="#ffce43" d="M20 6h3v3h-3z"/><path fill="#ff8d82" d="M17 9h3v3h-3z"/>
+    </svg>
+    Games Hub
+  </div>
+  <a href="https://github.com/ashmeet10/games-hub/tree/gh-pages">GitHub
+    <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+  </a>
+</header>
+<main class="wrap">
+  <section class="game" aria-labelledby="game">
+    <div class="copy">
+      <div class="tag"><span>v1.0.0</span> God simulator</div>
+      <h1 id="game">Tiny Terra</h1>
+      <p>Grow a population, bless the harvest, or unleash a duck invasion. Watch your little world react.</p>
+      <div class="actions">
+        <a class="action play" href="./tiny-terra/"><svg width="19" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1h3v2h3v2h3v2h3v2h-3v2H8v2H5v2H2z"/></svg>Play now</a>
+        <a class="action" href="./tiny-terra/index.html" download="Tiny Terra.html"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v5h16v-5"/></svg>Download</a>
+      </div>
+    </div>
+    <svg class="hills" viewBox="0 0 320 45" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#88c7bf" d="M0 17h7v-4h8v-3h6v4h5v3h8v3h5v5h15v3h16v3h16v-3h6v-3h7v-3h6v-3h9v-3h10v-3h4v-3h7V8h8v4h9v5h7v4h8v4h28v-4h14v-6h14v4h7v3h13v3h12v-4h12v-5h16v-4h11V8h8V5h9V2h9v43H0z"/>
+      <path fill="#65b094" d="M0 23h9v2h17v4h18v4h22v2h32v-3h16v-3h10v-3h17v-3h10v-3h7v-3h9v4h14v4h14v3h45v-4h19v-4h24v-3h14v-3h17v-3h6v34H0z"/>
+      <path fill="#88cb62" d="M0 26h15v4h15v2h7v3h14v3h27v2h26v-3h17v-2h7v-4h12v-2h12v-2h24v2h14v2h9v3h20v3h15v-3h15v-4h13v-3h15v-3h12v-3h16v-3h15v27H0z"/>
+      <path fill="#4c9d6d" d="M0 35h9v-3h8v3h6v4h10v-2h8v4h5v2h9v2H0zm320-12h-8v4h-6v4h-10v-3h-8v4h-5v3h-17v4h-10v3h-10v3h74z"/>
+      <path fill="#3d815f" d="M0 37h6v4h8v-2h7v3h6v3H0zm320-5h-7v4h-7v4h-5v-2h-9v4h-8v3h36z"/>
+    </svg>
+    <svg class="art" viewBox="0 0 184 148" aria-hidden="true">
+      <defs>
+        <g id="cloud"><path fill="#d7f6fa" d="M0 10h43v3h-6v2H5v-2H0z"/><path fill="#fffef1" d="M0 9h6V6h5V3h4V0h10v3h5v4h5V5h4v4h4v2H0z"/></g>
+        <g id="pine">
+          <path fill="#204450" d="M6 0h3v4h2v4h2v4h-2v2h2v3h2v4H9v4H6v-4H0v-4h2v-3h2v-2H2V8h2V4h2z"/>
+          <path fill="#26865e" d="M7 2h1v3h2v4h1v2H9v3h2v3h2v2H2v-2h2v-3h2v-3H4V9h1V6h2z"/>
+          <path fill="#8ed350" d="M7 2h1v6H6v2H4V9h1V6h2zM6 12h3v2H7v2H5v2H2v-1h2v-3h2z"/>
+        </g>
+        <g id="bush">
+          <path fill="#204450" d="M4 0h7v2h3v3h2v6h-2v2H9v4H6v-4H2v-2H0V5h2V2h2z"/>
+          <path fill="#45a750" d="M5 1h5v2h3v3h1v4h-3v1H4v-1H2V6h1V3h2z"/><path fill="#a0e849" d="M5 1h5v2h2v2H7v2H5v1H2V6h1V3h2z"/>
+        </g>
+        <g id="star"><path fill="#fff6df" d="M4 0h2v3h2v1h2v2H8v1H6v3H4V7H2V6H0V4h2V3h2z"/></g>
+        <g id="house">
+          <path fill="#27374a" d="M1 10h2V8h2V6h2V4h2V2h2V0h11v2h2v2h2v2h2v2h2v2h2v4h-3v11H4V14H1z"/>
+          <path fill="#d64841" d="M3 11h2V9h2V7h2V5h2V3h2V2h8v2h2v2h2v2h2v2h2v2H3z"/>
+          <path fill="#ff8954" d="M6 9h1V7h2V5h2V3h2V2h8v2h-6v2h-2v2h-2v2H6z"/>
+          <path fill="#e19757" d="M7 14h20v9H7z"/>
+          <path fill="#fff2bd" d="M6 12h2v-2h2V8h2V6h2v2h2v2h2v2h2v11H6z"/>
+          <path fill="#263c52" d="M11 10h4v3h-4zm0 6h5v7h-5zm11-1h4v4h-4z"/>
+          <path fill="#61c5e8" d="M12 10h2v2h-2zm11 5h2v3h-2z"/><path fill="#a46443" d="M12 17h3v6h-3z"/>
+        </g>
+      </defs>
+      <path fill="#fff1a1" d="M111 9h16v2h6v3h4v4h3v6h2v15h-2v6h-4v4h-4v3h-6v2h-15v-2h-6v-3h-4v-4h-4v-6h-2V24h2v-6h4v-4h4v-3h6z"/>
+      <path fill="#ffda59" d="M112 12h14v2h6v3h4v6h3v16h-3v5h-4v4h-6v3h-14v-2h-6v-4h-4v-6h-4V24h3v-5h4v-4h7z"/>
+      <use href="#cloud" transform="translate(135 25) scale(.9)"/><use href="#cloud" transform="translate(11 33) scale(.78)"/>
+      <use href="#cloud" transform="translate(147 83) scale(1.15)"/><use href="#cloud" transform="translate(-4 97) scale(.65)"/>
+      <use href="#star" x="42" y="14"/><use href="#star" x="16" y="67"/><use href="#star" x="143" y="108"/>
+      <path fill="#345876" d="M65 24h5v2h2v2h2v-2h2v-2h5v2h-4v2h-2v2h-4v-2h-2v-2h-4zM52 32h4v2h3v-2h4v2h-3v2h-5v-2h-3z"/>
+      <!-- A floating cross-section of the island, with basalt, soil and turf. -->
+      <path fill="#202d45" d="M28 73h8v-6h13v-5h19v-4h39v4h19v5h14v6h9v6h6v13h-6v7h-8v6h-9v5h-6v8h-7v-3h-6v9h-8v5H94v7H83v-5h-6v-8H65v-4h-8v-6H46v-6h-7v-7h-8v-6h-8V79h5z"/>
+      <path fill="#57405b" d="M27 84h124v6h-6v7h-8v5h-9v5h-5v7h-3v-3h-10v9h-8v5H90v7h-4v-5h-6v-7H68v-4h-8v-6H49v-6h-7v-7h-8v-6h-7z"/>
+      <path fill="#985353" d="M27 84h124v5h-9v6h-5v5h-10v5h-9v-3h-7v8h-7v5h-5v-6h-9v13h-5v-6H75v-8h-7v5h-7v-8H49v-4h-7v-6h-8v-5h-7z"/>
+      <path fill="#d68951" d="M27 81h124v6h-11v6h-12v6h-8v-2h-10v6H96v4h-8v-5H73v-3H61v3h-6v-6H43v-5h-9v-4h-7z"/>
+      <path fill="#202d45" d="M23 81h132v5h-6v3h-9v4h-10v-3h-7v6h-11v-3h-8v5H78v-3H66v3h-8v-5H44v-3h-9v-3H23z"/>
+      <path fill="#388152" d="M26 81h126v3h-7v3h-8v3h-4v-3h-13v6h-5v-3h-14v5H81v-3H63v3h-3v-5H47v-3h-9v-3H26z"/>
+      <path fill="#82cb43" d="M26 80h5v-5h8v-5h13v-5h19v-4h34v4h19v5h14v5h9v5h5v3h-15v3h-17v2h-19v3H80v-2H61v-3H44v-3H26z"/>
+      <path fill="#b7e654" d="M35 79h8v-6h13v-5h20v-4h24v4h19v5h15v5h9v3h-19v3h-22v2H73v-3H52v-2H35z"/>
+      <path fill="#fbd272" d="M80 65h9v5H78v4H68v3h-9v3h8v2h8v3H58v-2h-9v-5h9v-4h10v-3h12z"/>
+      <path fill="#2375bc" d="M103 68h11v6h-8v4h-9v5h-6v5H80v24h-4V88h5v-8h8v-4h9v-5h5z"/>
+      <path fill="#54d9f8" d="M101 73h10v3h-9v4h-8v4h-7v6H76v20h-3V86h6v-4h7v-4h9v-3h6zM80 88h9v25h-3v7h-3v-15h-3z"/>
+      <path fill="#e3ffff" d="M74 87h4v12h-2v-8h-2zm8 0h4v17h-2v-9h-2zM75 113h2v4h-2zm10 10h2v4h-2zM94 77h6v2h-6z"/>
+      <use href="#pine" transform="translate(45 36) scale(1.5)"/><use href="#pine" x="36" y="52"/>
+      <use href="#pine" transform="translate(61 35) scale(1.2)"/><use href="#pine" transform="translate(108 28) scale(1.7)"/>
+      <use href="#pine" transform="translate(128 43) scale(1.35)"/>
+      <path fill="#263c52" d="M91 19h2v26h-2z"/><path fill="#e14e49" d="M93 19h12v3h5v6h-9v-2h-8z"/><path fill="#ff936a" d="M93 19h12v2H93z"/>
+      <use href="#house" transform="translate(67 35) scale(1.47)"/><use href="#house" transform="translate(106 51) scale(1.05)"/>
+      <use href="#bush" x="54" y="57"/><use href="#bush" x="128" y="64"/><use href="#bush" x="36" y="63"/>
+      <path fill="#fff8de" d="M92 71h4v2h-4zM53 76h3v2h-3zM116 81h4v2h-4zM67 79h3v2h-3zM96 84h3v2h-3z"/>
+      <path fill="#ff7053" d="M49 81h3v2h-3zM99 69h3v2h-3zM65 82h3v2h-3zm59-4h3v2h-3z"/>
+      <use href="#cloud" transform="translate(27 108) scale(.88)"/><use href="#cloud" transform="translate(113 117) scale(.66)"/>
+    </svg>
+  </section>
+  <div class="facts">
+    <article>
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path fill="#202d45" d="M6 1h8v1h2v2h2v2h1v8h-1v2h-2v2h-2v1H6v-1H4v-2H2v-2H1V6h1V4h2V2h2z"/>
+        <path fill="#53bdf3" d="M6 2h8v1h2v2h1v2h1v6h-1v2h-2v2h-2v1H7v-1H5v-2H3v-2H2V7h1V5h1V4h2z"/>
+        <path fill="#60b952" d="M6 3h6v2h-2v3H7v2H5V8H3V6h2V4h1zm1 8h4v2h2v2h-3v2H8v-3H6v-2h1zm8-5h2v2h1v4h-3v-2h-2V8h2z"/>
+        <path fill="#a3e24f" d="M6 3h5v2H8v2H5V5h1zm1 8h3v2H7z"/>
+      </svg>
+      <div><h2>239 places to shape</h2><p>Pick a country or territory and add as many people as you like.</p></div>
+    </article>
+    <article>
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path fill="#202d45" d="M9 0h3v5h2v2h4v3h-4v2h-2v6H9v-6H7v-2H3V7h4V5h2zM2 13h2v2h2v2H4v2H2v-2H0v-2h2zM16 1h2v2h2v2h-2v2h-2V5h-2V3h2z"/>
+        <path fill="#ffcd3d" d="M10 3h1v3h2v2h4v1h-4v2h-2v4h-1v-4H8V9H4V8h4V6h2zM2 15h2v2H2zM16 3h2v2h-2z"/>
+      </svg>
+      <div><h2>Six god powers</h2><p>Throw a festival or summon a storm. Food and happiness drive growth.</p></div>
+    </article>
+    <article>
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path fill="#202d45" d="M2 1h13v2h2v2h2v13H1V1z"/>
+        <path fill="#9e8af7" d="M3 3h11v1h2v2h1v10H3z"/><path fill="#202d45" d="M5 2h9v6H5zm0 8h10v7H5z"/>
+        <path fill="#faf1d9" d="M6 2h7v5H6zm0 9h8v6H6z"/><path fill="#202d45" d="M10 3h2v3h-2zM7 12h6v1H7zm0 2h5v1H7z"/>
+      </svg>
+      <div><h2>Saved in your browser</h2><p>Come back on this device or download the game for a separate offline world.</p></div>
+    </article>
+  </div>
+</main>
+</body>
+</html>
