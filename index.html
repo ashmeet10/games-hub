@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff9eb">
-<title>Games Hub | Tiny Terra v1.1.0</title>
-<meta name="description" content="Play Tiny Terra 1.1. Set policies, call elections and see how trade and migration connect 239 countries and territories.">
+<title>Games Hub | World in Flux &amp; Tiny Terra</title>
+<meta name="description" content="Play World in Flux or Tiny Terra in your browser, or download either simulation for offline play.">
 <style>
 @font-face{font-family:Pixel;src:url("jersey-10.woff2") format("woff2");font-display:swap}
 @font-face{font-family:Round;src:url("nunito.woff2") format("woff2");font-weight:600 1000;font-display:swap}
@@ -22,38 +22,44 @@ header{padding:clamp(23px,4.2vh,48px) 0;justify-content:space-between}
 .brand svg{width:50px}
 header a{gap:8px;font-size:15px;font-weight:900}
 header a:hover{text-decoration:underline;text-underline-offset:4px}
-.game{position:relative;isolation:isolate;overflow:hidden;border:4px solid var(--ink);border-radius:24px;background:linear-gradient(#81d5fd,#bdeffc 64%,#fff4c1);box-shadow:0 7px 0 var(--ink),0 13px 0 #e7d8b7}
-.copy{position:relative;width:53%;padding:clamp(54px,6vw,85px) 0 clamp(87px,10vw,136px) 6%}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,34px)}
+.game{display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden;border:4px solid var(--ink);border-radius:24px;background:linear-gradient(#81d5fd,#bdeffc 42%,#fff4c1);box-shadow:0 7px 0 var(--ink),0 13px 0 #e7d8b7}
+.copy{order:1;flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--cream);padding:27px 5% 34px;border-top:3px solid var(--ink)}
+.flux{background:radial-gradient(ellipse at 50% 90%,#21667a,#10283e 72%)}
+.flux .copy{background:#10283e;color:#f2fffc;border-color:#35617c}
+.flux .tag{color:#82ead4}.flux .tag span{background:#82ead4;color:#10283e}
+.flux .play{background:#75e3c9;box-shadow:inset 0 -5px #3db99e,0 4px #06182a}
+.flux .action{border-color:#06182a}
+.flux h1{text-shadow:0 4px #205769}
 .tag{gap:13px;text-transform:uppercase;letter-spacing:1.8px;font-size:13px;font-weight:1000}
 .tag span{background:var(--ink);color:white;letter-spacing:.5px;padding:3px 11px;border-radius:6px;text-transform:none;font:21px/1 Pixel,monospace}
-h1{font:400 clamp(85px,10.5vw,142px)/.9 Pixel,monospace;text-shadow:0 5px var(--cream);margin:17px 0 14px;letter-spacing:-.025em}
+h1{font:400 clamp(59px,6.7vw,89px)/.9 Pixel,monospace;text-shadow:0 4px #f5dfa5;margin:15px 0;letter-spacing:-.025em}
 p{margin:0}
-.copy p{max-width:435px;font-size:clamp(17px,1.55vw,21px);line-height:1.5;font-weight:800;text-wrap:pretty}
-.actions{gap:14px;margin-top:32px}
-.action{gap:10px;justify-content:center;font:28px/1 Pixel,monospace;padding:0 23px 3px;height:57px;background:var(--cream);border:3px solid var(--ink);border-radius:11px;box-shadow:inset 0 -5px #e4d3af,0 4px var(--ink);transition:transform .12s}
+.copy p{max-width:420px;font-size:clamp(16px,1.4vw,18px);line-height:1.5;text-wrap:pretty}
+.actions{gap:14px;margin-top:auto;padding-top:26px}
+.action{color:var(--ink);gap:10px;justify-content:center;font:28px/1 Pixel,monospace;padding:0 23px 3px;height:57px;background:var(--cream);border:3px solid var(--ink);border-radius:11px;box-shadow:inset 0 -5px #e4d3af,0 4px var(--ink);transition:transform .12s}
 .play{background:var(--gold);box-shadow:inset 0 -5px #ee9c32,0 4px var(--ink)}
 .action:hover{transform:translateY(-3px);filter:brightness(1.045)}
 .action:active{transform:translateY(3px)}
-.art,.hills{position:absolute;pointer-events:none;z-index:-1;shape-rendering:crispEdges}
-.art{width:53%;right:0;top:50%;transform:translateY(-53%)}
-.hills{width:100%;height:27%;left:0;bottom:0}
-.facts{display:grid;grid-template-columns:1fr 1fr 1fr;margin:clamp(47px,7.5vh,82px) 0 42px;gap:3%}
+.art,.globe{width:100%;height:clamp(210px,22vw,300px)}
+.art,.hills{shape-rendering:crispEdges}
+.hills{position:absolute;z-index:-1;width:100%;height:70px;left:0;top:calc(clamp(210px,22vw,300px) - 70px)}
+.facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 42px;gap:3%}
 article{gap:16px;align-items:flex-start;justify-content:center}
 article svg{width:51px;margin-top:4px;shape-rendering:crispEdges}
 h2{margin:0 0 4px;font:400 29px/1 Pixel,monospace}
 article p{font-size:15px;color:#48566c;max-width:245px}
 @media(max-width:960px){
-  .wrap{width:93%}.copy{padding-left:4.5%;width:52%}.action{padding-inline:16px}.art{width:51%}
+  .wrap{width:93%}.action{padding-inline:12px;font-size:24px}
   .actions{gap:10px}.facts{gap:15px}article{gap:10px}article svg{width:38px}h2{font-size:26px}
 }
 @media(max-width:740px){
   .wrap{width:min(92%,570px)}header{padding:21px 1px}.brand{gap:8px;font-size:33px}.brand svg{width:39px}
-  .game{border-radius:18px;border-width:3px}.copy{width:100%;padding:32px 5% 0;text-align:center}
+  main{grid-template-columns:1fr;gap:34px}.game{border-radius:18px;border-width:3px}.copy{padding:23px 5% 28px}
   .tag,.actions{justify-content:center}.tag{font-size:11px}.tag span{font-size:18px}
-  h1{margin:12px 0;font-size:clamp(68px,19vw,103px)}.copy p{margin:auto;font-size:16px}
-  .actions{margin:22px auto 0}.action{font-size:23px;height:48px;padding-inline:13px;gap:6px}.action svg{width:17px}
-  .art{position:relative;transform:none;width:100%;margin:-1% auto 0}.hills{height:16%;width:150%}
-  .facts{grid-template-columns:1fr;margin:42px 4% 30px;gap:23px}article{justify-content:flex-start;gap:16px}article p{max-width:none}article svg{width:43px}
+  h1{margin:12px 0;font-size:clamp(46px,14vw,82px)}.copy p{font-size:16px}
+  .actions{padding-top:22px}.action{font-size:23px;height:48px;padding-inline:13px;gap:6px}.action svg{width:17px}
+  .facts{grid-template-columns:1fr;margin:10px 4% 30px;gap:23px}article{justify-content:flex-start;gap:16px}article p{max-width:none}article svg{width:43px}
 }
 @media(max-width:370px){.action{padding-inline:9px;font-size:21px}.actions{gap:7px}.brand{font-size:29px}}
 </style>
@@ -76,14 +82,48 @@ article p{font-size:15px;color:#48566c;max-width:245px}
   </a>
 </header>
 <main class="wrap">
+  <section class="game flux" aria-labelledby="flux">
+    <div class="copy">
+      <div class="tag"><span>v1.2.0</span> World simulator</div>
+      <h1 id="flux">World in Flux</h1>
+      <p>Trigger a drought, impose an embargo or add a billion residents. Trace the fallout through food prices, migration and elections.</p>
+      <div class="actions">
+        <a class="action play" href="./world-in-flux/" aria-label="Play World in Flux"><svg width="19" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1h3v2h3v2h3v2h3v2h-3v2H8v2H5v2H2z"/></svg>Play now</a>
+        <a class="action" href="./world-in-flux/index.html" download="World in Flux 1.2.html" aria-label="Download World in Flux"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v5h16v-5"/></svg>Download</a>
+      </div>
+    </div>
+    <svg class="globe" viewBox="0 0 440 260" aria-hidden="true">
+      <defs>
+        <radialGradient id="water" cx=".32" cy=".28" r=".74"><stop stop-color="#308da6"/><stop offset="1" stop-color="#103954"/></radialGradient>
+        <clipPath id="rim"><circle cx="220" cy="130" r="104"/></clipPath>
+        <g id="pin"><circle r="10" fill="#ffcd61" opacity=".24"/><circle r="4" fill="#ffcd61" stroke="#122d49" stroke-width="2"/></g>
+        <path id="spark" d="M0 -6 1.6 -1.6 6 0 1.6 1.6 0 6 -1.6 1.6 -6 0 -1.6 -1.6Z" fill="#dbffef"/>
+      </defs>
+      <g fill="none" stroke="#5599a9" stroke-dasharray="3 6">
+        <circle cx="220" cy="130" r="119"/><ellipse cx="220" cy="130" rx="185" ry="55" transform="rotate(-18 220 130)"/>
+      </g>
+      <circle cx="220" cy="130" r="104" fill="url(#water)"/>
+      <g clip-path="url(#rim)">
+        <path fill="#77dcc3" d="M92 41 147 36 173 55 164 67 181 78 166 94 149 98 144 114 156 124 151 130 125 112 105 105ZM152 129 170 126 188 136 193 146 208 151 201 167 189 174 179 196 166 220 160 195 163 171 151 157 144 143ZM174 39 203 19 217 36 192 60 181 58ZM210 91 227 86 232 75 245 71 248 59 279 42 320 49 337 92 324 131 313 127 304 108 296 141 287 126 280 113 270 123 254 101 241 100 237 92 220 102 207 101ZM216 110 243 106 257 121 268 137 280 137 266 155 259 180 245 194 236 191 234 167 226 149 211 148 200 135 203 120ZM272 169 277 162 275 177 269 183Z"/>
+        <g fill="none" stroke="#cdf9ee" opacity=".25">
+          <ellipse cx="220" cy="130" rx="50" ry="104"/><ellipse cx="220" cy="130" rx="85" ry="104"/>
+          <path d="M220 26V234M116 130H324M119 85Q220 115 321 85M119 175Q220 145 321 175M145 53Q220 81 295 53M145 207Q220 179 295 207"/>
+        </g>
+      </g>
+      <circle cx="220" cy="130" r="104" fill="none" stroke="#91eadc" stroke-width="2"/>
+      <path fill="none" stroke="#ffdb7b" stroke-width="2" d="M141 88Q190 20 237 91Q273 51 304 114M177 156Q197 85 237 91Q260 103 247 153"/>
+      <use href="#pin" x="141" y="88"/><use href="#pin" x="237" y="91"/><use href="#pin" x="304" y="114"/><use href="#pin" x="177" y="156"/><use href="#pin" x="247" y="153"/>
+      <use href="#spark" x="61" y="73"/><use href="#spark" x="346" y="165"/><use href="#spark" x="375" y="58"/><use href="#spark" x="91" y="210"/>
+    </svg>
+  </section>
   <section class="game" aria-labelledby="game">
     <div class="copy">
       <div class="tag"><span>v1.1.0</span> God simulator</div>
       <h1 id="game">Tiny Terra</h1>
-      <p>Raise taxes, call an election or close the borders. Watch your choices ripple across 239 countries and territories.</p>
+      <p>Build a population, try a little mischief or lend a hand. Shape 239 countries and territories in a lighter pixel-art sandbox.</p>
       <div class="actions">
-        <a class="action play" href="./tiny-terra/"><svg width="19" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1h3v2h3v2h3v2h3v2h-3v2H8v2H5v2H2z"/></svg>Play now</a>
-        <a class="action" href="./tiny-terra/index.html" download="Tiny Terra 1.1.html"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v5h16v-5"/></svg>Download</a>
+        <a class="action play" href="./tiny-terra/" aria-label="Play Tiny Terra"><svg width="19" height="20" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1h3v2h3v2h3v2h3v2h-3v2H8v2H5v2H2z"/></svg>Play now</a>
+        <a class="action" href="./tiny-terra/index.html" download="Tiny Terra 1.1.html" aria-label="Download Tiny Terra"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 1v12M5 8l5 5 5-5M2 13v5h16v-5"/></svg>Download</a>
       </div>
     </div>
     <svg class="hills" viewBox="0 0 320 45" preserveAspectRatio="none" aria-hidden="true">
@@ -154,14 +194,14 @@ article p{font-size:15px;color:#48566c;max-width:245px}
         <path fill="#60b952" d="M6 3h6v2h-2v3H7v2H5V8H3V6h2V4h1zm1 8h4v2h2v2h-3v2H8v-3H6v-2h1zm8-5h2v2h1v4h-3v-2h-2V8h2z"/>
         <path fill="#a3e24f" d="M6 3h5v2H8v2H5V5h1zm1 8h3v2H7z"/>
       </svg>
-      <div><h2>Follow the fallout</h2><p>Try a storm, then step forward a month. Track food and migration in Trade.</p></div>
+      <div><h2>Watch a month unfold</h2><p>Pause either game, make a change and use Step to see what happens next.</p></div>
     </article>
     <article>
       <svg viewBox="0 0 20 20" aria-hidden="true">
         <path fill="#202d45" d="M9 0h3v5h2v2h4v3h-4v2h-2v6H9v-6H7v-2H3V7h4V5h2zM2 13h2v2h2v2H4v2H2v-2H0v-2h2zM16 1h2v2h2v2h-2v2h-2V5h-2V3h2z"/>
         <path fill="#ffcd3d" d="M10 3h1v3h2v2h4v1h-4v2h-2v4h-1v-4H8V9H4V8h4V6h2zM2 15h2v2H2zM16 3h2v2h-2z"/>
       </svg>
-      <div><h2>Keep your majority</h2><p>Balance taxes and services. Below 50% support, a rival party wins the next election.</p></div>
+      <div><h2>Play offline</h2><p>Download a game and open the HTML file in your browser. No installation needed.</p></div>
     </article>
     <article>
       <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -169,9 +209,14 @@ article p{font-size:15px;color:#48566c;max-width:245px}
         <path fill="#9e8af7" d="M3 3h11v1h2v2h1v10H3z"/><path fill="#202d45" d="M5 2h9v6H5zm0 8h10v7H5z"/>
         <path fill="#faf1d9" d="M6 2h7v5H6zm0 9h8v6H6z"/><path fill="#202d45" d="M10 3h2v3h-2zM7 12h6v1H7zm0 2h5v1H7z"/>
       </svg>
-      <div><h2>Saved in your browser</h2><p>Continue your v1.1 preview world on this device or download a separate offline game.</p></div>
+      <div><h2>Separate worlds</h2><p>Each game saves in this browser. Offline copies don’t sync with the website.</p></div>
     </article>
   </div>
 </main>
+<script>
+if(location.protocol==='file:'){
+  for(const link of document.querySelectorAll('.play'))link.href+='index.html';
+}
+</script>
 </body>
 </html>
